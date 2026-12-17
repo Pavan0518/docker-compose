@@ -1,0 +1,21 @@
+---
+services:
+  mypostgresql:
+    image: postgres
+    environment:
+      POSTGRES_PASSWORD: admin
+      POSTGRES_USER: admin
+      POSTHRES_DB: mydb
+
+  myadminer:
+    image: adminer
+    ports:
+      - 8080:8080
+    links: 
+       - mypostgresql:postgres
+
+networks: 
+  default:
+    external: 
+      name: intelliqit
+...
